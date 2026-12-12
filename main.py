@@ -1,24 +1,21 @@
-#!/usr/bin/env python3
-"""Honest restart-required popup, one line, gate 1-199 chars.
+"""Restart required, honest answer in one line. Gate: 199 chars max."""
 
-The popup knows exactly how bad its timing is. 40 tabs, meeting soon.
-"perfect timing" felt like a caption, swapped it for the popup
-actually admitting it picked this moment on purpose.
-"""
 import os
 from pathlib import Path
 
-POPUP = "Restart now? 40 unsaved tabs, meeting in 6 minutes. yeah, this felt like the moment."
-LIMIT = 199
+TEXT = "Restart now? 40 unsaved tabs, meeting in 6 minutes. yeah, this felt like the moment."
+GATE_CHARS = 199
 
 
 def main() -> None:
-    assert 1 <= len(POPUP) <= LIMIT
-    assert POPUP == POPUP.strip() and "\n" not in POPUP
-    folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / "entry.txt").write_text(POPUP, encoding="utf-8")
-    print(f"{POPUP} [{len(POPUP)}/{LIMIT}]")
+    size = len(TEXT)
+    if size > GATE_CHARS:
+        raise SystemExit(f"entry {size} chars, gate {GATE_CHARS}")
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
+    print(TEXT)
+    print(f"({size} of {GATE_CHARS} chars)")
 
 
 if __name__ == "__main__":
